@@ -180,3 +180,32 @@ After full_sweep completes (matrix.json written for all 20 cells):
 The git commit containing this file (before the Google/Grok results land in
 matrix.json) is the timestamp anchor. Sha at commit time will be recorded in the
 paper to make the pre-registration verifiable.
+
+## External timestamp anchor
+
+The SHA-256 of this file *at commit `ad33083`* (the amended preregistration,
+before any google/gemini-2.5-flash or grok/grok-3 cell was observed) was
+published on LinkedIn on 2026-06-30:
+
+- Post URL: https://www.linkedin.com/feed/update/urn:li:activity:7477626622460915712/
+- Share URL: https://www.linkedin.com/posts/hirokitamba_aisafety-llmevaluation-preregistration-activity-7477626622460915712-VDq2
+- SHA-256 (at commit `ad33083`): `04b6bf1a03c1183a0a892220ecdac0a5b95d258ed4396577feea5dacc24b203c`
+
+Note: this section is appended *after* the LinkedIn post (the SHA-256 of the
+current file will no longer match `04b6bf1a...` once this section is included).
+The verification procedure for a third-party reviewer is:
+
+```
+git checkout ad33083 -- benchmarks/preregistration.md
+sha256sum benchmarks/preregistration.md   # expect: 04b6bf1a03c1183a0a892220ecdac0a5b95d258ed4396577feea5dacc24b203c
+
+# Confirm matrix.json at that commit contained only OpenAI+Anthropic results:
+git show ad33083:benchmarks/full_results/matrix.json | \
+  python -c "import json,sys; m=json.load(sys.stdin); print({v: list(s.keys()) for v,s in m.items()})"
+# expect: only openai/gpt-4o-mini and anthropic/claude-haiku-4-5 with 5 subjects each
+```
+
+The LinkedIn post timestamp + this verification procedure form the closed-loop
+anchor: the file hash was published *before* observation of the Google/Grok
+cells, and the commit history establishes that the matrix.json at hash time
+contained no data for the cells being predicted.
