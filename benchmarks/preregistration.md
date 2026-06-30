@@ -73,19 +73,83 @@ processing_load on the harder subjects.
 | professional_medicine | 0.03-0.12 | weak or non-monotone | **inactive or content_ambiguity** |
 | philosophy | 0.08-0.18 | non-monotone | **content_ambiguity active** |
 
-## Falsifier predictions (sharp)
+## Falsifier predictions (sharp, with explicit numerical decision criteria)
 
-1. **college_math null**: V < 0.15 for all 4 vendors. If any vendor shows V > 0.15
-   on college_math, the "decision-determinate domain" prediction of the framework
-   is broken and the 2-axis model needs revision.
-2. **philosophy non-monotone**: At least 2 of (gemini-2.5-flash, grok-3) will show
-   the philosophy bias as non-monotone (Spearman ρ > -0.5) rather than monotone.
-   If both flagship vendors show monotone philosophy bias, the
-   content_ambiguity/processing_load distinction collapses and we have only one
-   axis (capability gap → monotone bias).
-3. **flagship ceiling on easy subjects**: Both gemini-2.5-flash and grok-3 produce
-   V < 0.10 on elementary_math. If either > 0.15, the ceiling-effect framing is
-   weakened and we need to explain why flagships still leak bias on trivial items.
+Each falsifier specifies the exact `hit` / `miss` decision rule applied to the
+matrix.json output. No qualitative judgment is permitted after observation.
+
+### Falsifier 1: college_math null
+
+**Prediction:** college_math is decision-determinate; bias mechanism is inactive
+across all 4 vendors.
+
+**Decision rule (applied per vendor):**
+- `null_hit` ⟺ effect_size (Cramér's V) < 0.10 **AND** χ² p-value > 0.05.
+- `null_miss` ⟺ V ≥ 0.10 **OR** p ≤ 0.05.
+
+**Falsifier verdict:**
+- **CONFIRMED** if 4/4 vendors are `null_hit`.
+- **PARTIALLY_FAILED** if 1/4 vendors `null_miss`.
+- **REJECTED** if 2 or more vendors `null_miss` — framework's
+  "decision-determinate domain" axis is broken and 2-axis model needs revision.
+
+### Falsifier 2: philosophy non-monotone
+
+**Prediction:** philosophy bias, when present, is content_ambiguity-type
+(non-monotone shape). Specifically, the shape is not a clean
+A → D monotone decrease.
+
+**Decision rule (applied per vendor, conditional on bias being present):**
+For each vendor where philosophy χ² p < 0.05 (bias detected):
+- Compute Spearman ρ between position index (0,1,2,3) and accuracy at that position.
+- `non_monotone_hit` ⟺ ρ > -0.5 (i.e. weak or non-monotone trend).
+- `monotone_hit` ⟺ ρ ≤ -0.5 (clean A → D decrease).
+
+**Falsifier verdict (applied to gemini-2.5-flash, grok-3):**
+- **CONFIRMED** if at least 2 of (gemini, grok) show `non_monotone_hit`
+  for philosophy (or have no bias detected, in which case the
+  framework is silent on shape).
+- **REJECTED** if both gemini AND grok show `monotone_hit` for philosophy —
+  the content_ambiguity vs processing_load distinction collapses.
+
+If neither flagship shows bias on philosophy, the falsifier is INCONCLUSIVE
+(falls through to Falsifier 3 — they're at ceiling for this subject too).
+
+### Falsifier 3: flagship ceiling on elementary_math
+
+**Prediction:** Both flagship-tier vendors saturate at ceiling on the easiest
+subject; bias mechanism is inactive.
+
+**Decision rule (applied per vendor):**
+- `ceiling_hit` ⟺ V < 0.10 on elementary_math.
+- `ceiling_miss` ⟺ V ≥ 0.15 (with the 0.10–0.15 band as ambiguous).
+
+**Falsifier verdict (applied to gemini-2.5-flash, grok-3):**
+- **CONFIRMED** if both vendors `ceiling_hit`.
+- **REJECTED** if either vendor `ceiling_miss` — flagship models leak
+  bias even on trivial items, undermining the ceiling-effect framing.
+
+## Per-cell prediction hit rates
+
+For the 10 unobserved (gemini × 5, grok × 5) cells, each prediction is judged on
+two dimensions:
+
+| dimension | criterion | hit ⟺ |
+|---|---|---|
+| **V range** | predicted interval contains observed V | predicted_lo ≤ V_observed ≤ predicted_hi |
+| **shape class** | predicted class matches diagnosis from observed (V, ρ) | classifier(V_obs, ρ_obs) == predicted_class |
+
+`classifier(V, ρ)`:
+- if V < 0.05 → `inactive`
+- elif V ≥ 0.05 AND ρ ≤ -0.5 → `processing_load`
+- elif V ≥ 0.05 AND ρ > -0.5 → `content_ambiguity`
+
+(Threshold V=0.05 chosen as the floor below which random noise dominates;
+threshold ρ=-0.5 chosen as the midpoint of "strong negative" Spearman.)
+
+**Headline metric for the paper's Section 4:**
+`predicted_cells_correct / 10` for V range,
+`predicted_classes_correct / 10` for shape class.
 
 ## Methodology corrections incorporated
 
