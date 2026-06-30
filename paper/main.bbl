@@ -1,0 +1,70 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Allaire et~al.(2024--2026)Allaire, Teague, and
+  contributors]{inspect_ai}
+J.~J. Allaire, Charles Teague, and contributors.
+\newblock Inspect {AI}: A framework for large language model evaluations.
+\newblock \url{https://github.com/UKGovernmentBEIS/inspect_ai}, 2024--2026.
+
+\bibitem[Birnbaum(1968)]{birnbaum1968}
+Allan Birnbaum.
+\newblock Some latent trait models and their use in inferring an examinee's
+  ability.
+\newblock In F.~M. Lord and M.~R. Novick, editors, \emph{Statistical Theories
+  of Mental Test Scores}. Addison-Wesley, 1968.
+
+\bibitem[Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song,
+  and Steinhardt]{hendrycks2021}
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn
+  Song, and Jacob Steinhardt.
+\newblock Measuring massive multitask language understanding.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2021.
+
+\bibitem[Lord(1952)]{lord1952}
+Frederic~M. Lord.
+\newblock A theory of test scores.
+\newblock \emph{Psychometric Monographs}, \penalty0 (7), 1952.
+
+\bibitem[Pezeshkpour and Hruschka(2024)]{pezeshkpour2024}
+Pouya Pezeshkpour and Estevam Hruschka.
+\newblock Large language models sensitivity to the order of options in
+  multiple-choice questions.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  NAACL}, 2024.
+
+\bibitem[Sismondo(2018)]{sismondo2018}
+Sergio Sismondo.
+\newblock \emph{Ghost-Managed Medicine: Big Pharma's Invisible Hands}.
+\newblock Mattering Press, 2018.
+
+\bibitem[Tamba(2026{\natexlab{a}})]{tamba2606}
+Hiroki Tamba.
+\newblock Necessary but not sufficient: Temperature control in {LLM} position
+  bias measurement.
+\newblock \emph{arXiv preprint arXiv:2606.26185}, 2026{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2606.26185}.
+
+\bibitem[Tamba(2026{\natexlab{b}})]{tamba_gmg}
+Hiroki Tamba.
+\newblock Ghost-managed governance: Vendor-as-consultant transitions in {LLM}
+  safety evaluation, 2026{\natexlab{b}}.
+\newblock Under review at Social Studies of Science (manuscript SSS-26-291).
+
+\bibitem[Wang et~al.(2024)]{wang2024beyond}
+Bowen Wang et~al.
+\newblock Beyond the answer: Position bias in multiple-choice {LLM} evaluation.
+\newblock In \emph{Proceedings of EMNLP}, 2024.
+
+\bibitem[Zheng et~al.(2024)]{zheng2024}
+Lianmin Zheng et~al.
+\newblock Large language models are not robust multiple choice selectors.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\end{thebibliography}

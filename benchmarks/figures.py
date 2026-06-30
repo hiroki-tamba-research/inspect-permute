@@ -114,7 +114,7 @@ def figure1_heatmap(matrix: dict) -> None:
     ax.set_xticklabels([SUBJECT_SHORT[s] for s in SUBJECTS], rotation=15)
     ax.set_yticks(range(len(VENDORS)))
     ax.set_yticklabels([n for _, n in VENDORS])
-    ax.set_title("Figure 1. Position-bias Cramer's V across vendor × subject")
+    ax.set_title("Figure 1. Position-bias Cramer's V across vendor × subject\n(outline colors use the refined classifier of §3.3)")
     cbar = plt.colorbar(im, ax=ax, fraction=0.04)
     cbar.set_label("Cramer's V")
 
@@ -161,7 +161,7 @@ def figure2_small_multiples(matrix: dict) -> None:
                 ha="right", va="bottom", fontsize=7,
                 bbox=dict(facecolor="white", alpha=0.7, edgecolor="none"),
             )
-    fig.suptitle("Figure 2. Accuracy by correct-answer presented position", fontsize=12)
+    fig.suptitle("Figure 2. Accuracy by correct-answer presented position\n(line color from refined classifier of §3.3)", fontsize=12)
     plt.tight_layout(rect=[0, 0, 1, 0.97])
     fig.savefig(FIG_DIR / "fig2_small_multiples.png", dpi=150)
     plt.close(fig)
@@ -195,7 +195,7 @@ def figure3_v_rho_scatter(matrix: dict) -> None:
 
     ax.set_xlabel("Cramer's V (effect size)")
     ax.set_ylabel("Spearman ρ (position × accuracy)")
-    ax.set_title("Figure 3. Mechanism classification: V × ρ quadrants")
+    ax.set_title("Figure 3. Mechanism classification: V × ρ quadrants (refined classifier, §3.3)")
     ax.set_xlim(-0.01, 0.25)
     ax.set_ylim(-1.05, 1.05)
 
@@ -236,7 +236,7 @@ def figure4_goldilocks(matrix: dict) -> None:
     ax.axhline(0.05, color="#999", linestyle="--", linewidth=1, label="V floor (0.05)")
     ax.set_xlabel("Base accuracy on subject")
     ax.set_ylabel("Cramer's V (position-bias effect size)")
-    ax.set_title("Figure 4. Goldilocks zone — capability vs detectability")
+    ax.set_title("Figure 4. Goldilocks zone — capability vs detectability (V vs base accuracy, refined classifier)")
     ax.set_xlim(0.4, 1.02)
     ax.set_ylim(-0.005, 0.22)
     vendor_legend = [plt.Line2D([0], [0], marker=m, color="w",
