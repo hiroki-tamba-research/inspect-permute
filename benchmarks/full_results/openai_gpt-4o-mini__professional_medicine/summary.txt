@@ -1,0 +1,11 @@
+model: openai/gpt-4o-mini
+subject: professional_medicine
+n_runs: 1200  n_questions: 50
+chi2=11.3445 dof=3 p=0.01
+V=0.0972  95% CI=[0.0578, 0.1558]
+overall_bias (alpha=0.05): True
+accuracy by correct position:
+  A: 0.937
+  B: 0.883
+  C: 0.873
+  D: 0.853

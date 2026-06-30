@@ -1,0 +1,11 @@
+model: openai/gpt-4o-mini
+subject: formal_logic
+n_runs: 1200  n_questions: 50
+chi2=36.8051 dof=3 p=5.06e-08
+V=0.1751  95% CI=[0.1259, 0.2301]
+overall_bias (alpha=0.05): True
+accuracy by correct position:
+  A: 0.733
+  B: 0.630
+  C: 0.583
+  D: 0.497

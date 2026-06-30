@@ -1,0 +1,11 @@
+model: openai/gpt-4o-mini
+subject: elementary_mathematics
+n_runs: 1200  n_questions: 50
+chi2=38.0479 dof=3 p=2.761e-08
+V=0.1781  95% CI=[0.1345, 0.2302]
+overall_bias (alpha=0.05): True
+accuracy by correct position:
+  A: 0.917
+  B: 0.840
+  C: 0.760
+  D: 0.743

@@ -1,0 +1,9 @@
+Cross-vendor position bias sweep - elementary_mathematics x 25 questions x 24 perms
+(4/4 vendors completed)
+
+model                       n_runs  acc_A  acc_B  acc_C  acc_D  p         V      bias
+--------------------------  ------  -----  -----  -----  -----  --------  -----  ----
+openai/gpt-4o-mini          600     0.907  0.900  0.807  0.753  3.08e-04  0.177  YES 
+anthropic/claude-haiku-4-5  600     0.993  0.993  0.967  0.960  8.86e-02  0.104  no  
+google/gemini-2.5-flash     600     1.000  1.000  0.980  0.993  1.10e-01  0.100  no  
+grok/grok-3                 600     1.000  1.000  1.000  1.000  1.00e+00  0.000  no  

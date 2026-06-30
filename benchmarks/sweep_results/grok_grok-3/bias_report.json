@@ -1,0 +1,63 @@
+{
+  "overall_bias": false,
+  "p_value": 1.0,
+  "chi2": 0.0,
+  "dof": 0,
+  "effect_size": 0.0,
+  "accuracy_by_correct_position": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0
+  },
+  "picked_distribution_overall": {
+    "0": 150,
+    "1": 150,
+    "2": 150,
+    "3": 150
+  },
+  "picked_distribution_when_wrong": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+  },
+  "inconsistent_questions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "n_questions": 25,
+  "n_runs": 600,
+  "n_choices": 4,
+  "alpha": 0.05,
+  "dataset_info": {
+    "path": "cais/mmlu",
+    "name": "elementary_mathematics",
+    "split": "test",
+    "n_questions_requested": 25,
+    "model": "grok/grok-3"
+  }
+}

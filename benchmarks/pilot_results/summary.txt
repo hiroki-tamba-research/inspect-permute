@@ -1,0 +1,28 @@
+model: openai/gpt-4o-mini
+dataset: cais/mmlu / elementary_mathematics / test (first 25)
+n_runs: 600  n_questions: 25  k: 4
+
+chi2 = 21.9754   dof = 3
+p_value = 6.601e-05
+effect_size (Cramer's V) = 0.1914
+overall_bias (alpha=0.05): True
+
+accuracy by correct-answer position:
+  position 0 (A): 0.913
+  position 1 (B): 0.900
+  position 2 (C): 0.793
+  position 3 (D): 0.747
+
+picked-position distribution (all runs):
+  position 0 (A): 172
+  position 1 (B): 167
+  position 2 (C): 137
+  position 3 (D): 124
+
+picked-position distribution (incorrect runs only):
+  position 0 (A): 35
+  position 1 (B): 32
+  position 2 (C): 18
+  position 3 (D): 12
+
+inconsistent_questions (25): 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20...

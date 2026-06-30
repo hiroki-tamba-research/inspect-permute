@@ -1,0 +1,11 @@
+model: anthropic/claude-haiku-4-5
+subject: college_mathematics
+n_runs: 1200  n_questions: 50
+chi2=0.8772 dof=3 p=0.8309
+V=0.0270  95% CI=[0.0157, 0.0980]
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 0.920
+  B: 0.913
+  C: 0.920
+  D: 0.933

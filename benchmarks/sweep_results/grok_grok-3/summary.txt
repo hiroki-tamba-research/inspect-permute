@@ -1,0 +1,14 @@
+model: grok/grok-3
+n_runs: 600  n_questions: 25
+chi2=0.0000 dof=0 p=1 V=0.0000
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 1.000
+  B: 1.000
+  C: 1.000
+  D: 1.000
+picked-position (incorrect only):
+  A: 0
+  B: 0
+  C: 0
+  D: 0

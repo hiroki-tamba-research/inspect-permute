@@ -1,0 +1,11 @@
+model: openai/gpt-4o-mini
+subject: philosophy
+n_runs: 1200  n_questions: 50
+chi2=15.3770 dof=3 p=0.001521
+V=0.1132  95% CI=[0.0713, 0.1737]
+overall_bias (alpha=0.05): True
+accuracy by correct position:
+  A: 0.903
+  B: 0.850
+  C: 0.810
+  D: 0.797

@@ -1,0 +1,11 @@
+model: anthropic/claude-haiku-4-5
+subject: formal_logic
+n_runs: 1200  n_questions: 50
+chi2=2.6109 dof=3 p=0.4556
+V=0.0466  95% CI=[0.0217, 0.1126]
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 0.933
+  B: 0.900
+  C: 0.917
+  D: 0.903

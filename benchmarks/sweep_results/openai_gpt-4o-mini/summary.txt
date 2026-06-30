@@ -1,0 +1,14 @@
+model: openai/gpt-4o-mini
+n_runs: 600  n_questions: 25
+chi2=18.7473 dof=3 p=0.0003083 V=0.1768
+overall_bias (alpha=0.05): True
+accuracy by correct position:
+  A: 0.907
+  B: 0.900
+  C: 0.807
+  D: 0.753
+picked-position (incorrect only):
+  A: 32
+  B: 39
+  C: 14
+  D: 10

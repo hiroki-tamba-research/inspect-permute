@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inspect_permute"
+version = "0.1.0"
+description = "Position bias permutation testing for Inspect AI evaluations"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Hiroki Tamba", email = "contact@tamba-research.academy"}
+]
+dependencies = [
+    "inspect_ai>=0.3.0",
+    "scipy>=1.10.0",
+    "numpy>=1.24.0",
+]
+
+[project.entry-points.inspect_ai]
+inspect_permute = "inspect_permute._registry"
+
+[project.urls]
+Homepage = "https://github.com/TambaClan/inspect_permute"
+Issues = "https://github.com/TambaClan/inspect_permute/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["inspect_permute*"]
+exclude = ["tests*"]

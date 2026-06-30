@@ -1,0 +1,14 @@
+model: google/gemini-2.5-flash
+n_runs: 600  n_questions: 25
+chi2=6.0403 dof=3 p=0.1097 V=0.1003
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 1.000
+  B: 1.000
+  C: 0.980
+  D: 0.993
+picked-position (incorrect only):
+  A: 0
+  B: 0
+  C: 0
+  D: 0
