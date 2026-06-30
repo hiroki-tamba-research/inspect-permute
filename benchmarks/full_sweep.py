@@ -146,6 +146,18 @@ def run_one(model_id: str, env_var: str, subject: str) -> dict | None:
     cell_id = f"{model_id.replace('/', '_')}__{subject}"
     out = OUT_DIR / cell_id
     log_dir = out / "logs"
+    report_path = out / "bias_report.json"
+
+    # Resume: if the cell already has a complete bias_report.json, load and return.
+    if report_path.exists():
+        try:
+            cached = json.loads(report_path.read_text(encoding="utf-8"))
+            if cached.get("n_runs"):
+                print(f"\n[full] === {model_id} / {subject} === (cached, skipping)")
+                return cached
+        except Exception:
+            pass  # fall through and re-run
+
     out.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
 
@@ -177,7 +189,7 @@ def run_one(model_id: str, env_var: str, subject: str) -> dict | None:
         "n_questions_requested": N_QUESTIONS, "model": model_id,
         "temperature": 0, "n_boot": N_BOOT,
     }
-    (out / "bias_report.json").write_text(json.dumps(cell, indent=2), encoding="utf-8")
+    report_path.write_text(json.dumps(cell, indent=2), encoding="utf-8")
     (out / "summary.txt").write_text(_format_cell(model_id, subject, cell), encoding="utf-8")
     return cell
 
