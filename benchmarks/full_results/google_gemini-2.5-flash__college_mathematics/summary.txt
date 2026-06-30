@@ -1,0 +1,11 @@
+model: google/gemini-2.5-flash
+subject: college_mathematics
+n_runs: 1200  n_questions: 49
+chi2=0.3216 dof=3 p=0.9559
+V=0.0164  95% CI=[0.0150, 0.0948]
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 0.763
+  B: 0.777
+  C: 0.780
+  D: 0.767

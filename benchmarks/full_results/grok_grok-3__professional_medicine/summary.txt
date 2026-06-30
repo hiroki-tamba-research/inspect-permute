@@ -1,0 +1,11 @@
+model: grok/grok-3
+subject: professional_medicine
+n_runs: 1200  n_questions: 50
+chi2=0.8839 dof=3 p=0.8293
+V=0.0271  95% CI=[0.0151, 0.1008]
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 0.960
+  B: 0.963
+  C: 0.973
+  D: 0.967

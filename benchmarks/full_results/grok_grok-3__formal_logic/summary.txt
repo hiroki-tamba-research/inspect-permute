@@ -1,0 +1,11 @@
+model: grok/grok-3
+subject: formal_logic
+n_runs: 1200  n_questions: 50
+chi2=3.4014 dof=3 p=0.3338
+V=0.0532  95% CI=[0.0252, 0.1136]
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 0.990
+  B: 0.983
+  C: 0.977
+  D: 0.970

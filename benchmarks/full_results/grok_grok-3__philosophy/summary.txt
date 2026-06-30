@@ -1,0 +1,11 @@
+model: grok/grok-3
+subject: philosophy
+n_runs: 1200  n_questions: 50
+chi2=3.4364 dof=3 p=0.3291
+V=0.0535  95% CI=[0.0242, 0.1161]
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 0.980
+  B: 0.967
+  C: 0.957
+  D: 0.977

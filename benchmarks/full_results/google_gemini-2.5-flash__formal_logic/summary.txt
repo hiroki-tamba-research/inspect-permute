@@ -1,0 +1,11 @@
+model: google/gemini-2.5-flash
+subject: formal_logic
+n_runs: 1200  n_questions: 50
+chi2=1.4300 dof=3 p=0.6985
+V=0.0345  95% CI=[0.0170, 0.1048]
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 0.890
+  B: 0.893
+  C: 0.873
+  D: 0.903

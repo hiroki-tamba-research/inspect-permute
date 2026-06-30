@@ -1,0 +1,11 @@
+model: grok/grok-3
+subject: college_mathematics
+n_runs: 1200  n_questions: 50
+chi2=0.5851 dof=3 p=0.8998
+V=0.0221  95% CI=[0.0149, 0.0988]
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 0.980
+  B: 0.973
+  C: 0.973
+  D: 0.980

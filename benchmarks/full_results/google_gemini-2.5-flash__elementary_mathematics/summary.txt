@@ -1,0 +1,11 @@
+model: google/gemini-2.5-flash
+subject: elementary_mathematics
+n_runs: 1200  n_questions: 50
+chi2=3.3501 dof=3 p=0.3407
+V=0.0528  95% CI=[0.0387, 0.1108]
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 0.993
+  B: 1.000
+  C: 0.990
+  D: 0.997

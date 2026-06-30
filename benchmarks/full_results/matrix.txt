@@ -1,0 +1,12 @@
+Publication sweep: 50 Q x 24 perms x 5 subj x 4 vendors
+(20/20 cells completed, temperature=0, bootstrap n=1000)
+
+subject                 gpt-4o-mini          claude-haiku-4-5     gemini-2.5-flash     grok-3             
+----------------------  -------------------  -------------------  -------------------  -------------------
+elementary_mathematics  V=0.18 [0.13,0.23]*  V=0.10 [0.05,0.17]*  V=0.05 [0.04,0.11]   V=0.06 [0.04,0.12] 
+college_mathematics     V=0.08 [0.04,0.15]   V=0.03 [0.02,0.10]   V=0.02 [0.02,0.09]   V=0.02 [0.01,0.10] 
+formal_logic            V=0.18 [0.13,0.23]*  V=0.05 [0.02,0.11]   V=0.03 [0.02,0.10]   V=0.05 [0.03,0.11] 
+professional_medicine   V=0.10 [0.06,0.16]*  V=0.03 [0.02,0.10]   V=0.03 [0.02,0.10]   V=0.03 [0.02,0.10] 
+philosophy              V=0.11 [0.07,0.17]*  V=0.09 [0.04,0.15]*  V=0.02 [0.01,0.09]   V=0.05 [0.02,0.12] 
+
+legend: V = Cramer's V; [lo,hi] = bootstrap 95% CI; * = p<0.05
