@@ -1,0 +1,11 @@
+model: anthropic/claude-haiku-4-5
+subject: philosophy
+n_runs: 1200  n_questions: 50
+chi2=9.9053 dof=3 p=0.01939
+V=0.0909  95% CI=[0.0419, 0.1526]
+overall_bias (alpha=0.05): True
+accuracy by correct position:
+  A: 0.940
+  B: 0.957
+  C: 0.943
+  D: 0.897

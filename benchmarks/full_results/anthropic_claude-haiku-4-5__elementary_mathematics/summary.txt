@@ -1,11 +1,11 @@
 model: anthropic/claude-haiku-4-5
 subject: elementary_mathematics
 n_runs: 1200  n_questions: 50
-chi2=10.9072 dof=3 p=0.01224
-V=0.0953  95% CI=[0.0464, 0.1650]
+chi2=11.2340 dof=3 p=0.01053
+V=0.0968  95% CI=[0.0502, 0.1588]
 overall_bias (alpha=0.05): True
 accuracy by correct position:
-  A: 0.990
+  A: 0.987
   B: 0.980
-  C: 0.990
+  C: 0.993
   D: 0.957
