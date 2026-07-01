@@ -28,7 +28,7 @@ The structural finding: position bias is detectable only in a ~60–95% base-acc
 
 For v1.0 I'd like to validate against frontier-tier models on benchmarks that bring them into the zone — GPT-5, Claude Opus 4.8, Gemini 3 Pro, Grok 4, and pre-release variants where it applies. I have personal cheap-tier access; flagship access through AISI's existing vendor agreements would close the empirical gap. If there's a path I can plug into, I'd be glad to. If not, I'll frame v1.0 around the diagnostic use case — a `diagnose_band` API that lets users skip 30-minute Gemini sweeps that turn out to be inactive (a pain point I hit live during this run).
 
-The arXiv writeup is in active draft (~8,800 words across §1–§6 plus four figures, targeting a 2-week submission). Happy to share matrix.json, the figures, the preregistration commit hash, or section drafts if any of that would be useful for design review on your end.
+The arXiv writeup was submitted this morning (currently in moderation as submit/7771934; final arXiv ID will land tomorrow). Happy to share matrix.json, the figures, the preregistration commit hash, or the paper itself if any of that would be useful for design review on your end.
 
 Best,
 Hiroki

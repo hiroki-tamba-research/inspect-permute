@@ -70,6 +70,22 @@ Exhaustive is recommended for k <= 5. For larger k, switch to sample mode.
 - 2x2 case (k=2): scipy applies Yates' continuity correction by default,
   which makes the test more conservative. Acknowledged in the test suite.
 
+## Calibrate before you sweep — `diagnose_band` (v0.2)
+
+The full permutation sweep is a large-scale eval (~24 API calls per question at k=4). Before spending that budget, run the scout:
+
+```python
+from inspect_permute import diagnose_band
+
+result = diagnose_band("openai/gpt-4o-mini", dataset, n_scout=25)
+print(result["band"], result["base_accuracy"])
+# high   → benchmark saturated, skip the sweep
+# middle → Goldilocks zone, full sweep is interpretable
+# low    → processing-load dominant, content_ambiguity not separable
+```
+
+The scout applies **two orthogonal permutations** (identity + reverse) so any first-order position preference cancels in the mean — the accuracy estimate is not contaminated by the very bias the full sweep is supposed to detect. Total cost: `2 * n_scout` API calls (50 at the default), about 1% of a full k=4 sweep. See paper §5.1 and Section 3.1 for the design.
+
 ## Scope
 
 Designed and tested for **single-correct** multiple-choice questions.

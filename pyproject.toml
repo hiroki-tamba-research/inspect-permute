@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "inspect_permute"
-version = "0.1.0"
+version = "0.2.0"
 description = "Position bias permutation testing for Inspect AI evaluations"
 readme = "README.md"
 license = {text = "MIT"}

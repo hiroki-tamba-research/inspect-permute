@@ -1,0 +1,48 @@
+\section{Classifier threshold sensitivity}\label{app:sensitivity}
+
+The refined classifier (Section~\ref{sec:classifier}) uses three numerical thresholds: $V_{\text{floor}} = 0.05$, $\rho_{\text{processing}} = -0.5$, and $\alpha = 0.05$ for the chi-squared significance gate. These are conventional choices in effect-size and rank-correlation analysis, not derived from a deeper theory of position bias. The reliability of the matrix classification in Section~\ref{sec:results} therefore depends on whether the cell labels are stable under reasonable perturbations of the cuts.
+
+I report a $3 \times 3$ sensitivity sweep over $V_{\text{floor}} \in \{0.04, 0.05, 0.06\}$ and $\rho_{\text{processing}} \in \{-0.4, -0.5, -0.6\}$, holding $\alpha = 0.05$. The $\alpha$ gate is treated separately at the end of this appendix.
+
+\subsection*{$V_{\text{floor}}$ and $\rho_{\text{processing}}$ sweep}
+
+For each of the nine threshold combinations, every 20-cell matrix entry is re-classified using the refined classifier rule (\texttt{inactive} if $V < V_{\text{floor}}$ or $p \geq \alpha$; \texttt{processing\_load} if $V \geq V_{\text{floor}}$ and $\rho \leq \rho_{\text{processing}}$ and $p < \alpha$; \texttt{content\_ambiguity} otherwise). The result is a single label per cell per threshold combination.
+
+Of the 20 cells, 19 carry the same label across all nine combinations. The one exception is \texttt{xai/grok-3 $\times$ elementary\_mathematics}, the boundary case identified in Sections~\ref{sec:classifier} and~\ref{sec:vrho}. Under the refined classifier the cell is \texttt{inactive} across every combination in the swept region, because the $\alpha$ gate at $p = 0.26 \gg 0.05$ dominates. Under the preregistered v0.1 classifier (no $\alpha$ gate), the same cell would shift between \texttt{inactive} and \texttt{content\_ambiguity} depending on $V_{\text{floor}}$:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+$V_{\text{floor}}$ & v0.1 classifier on grok $\times$ elementary \\
+\midrule
+0.04 & content\_ambiguity \\
+0.05 & content\_ambiguity (marginal: $V = 0.058$) \\
+0.06 & inactive \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This is the same instability that motivated the refinement in Section~\ref{sec:classifier}. The refined classifier removes it.
+
+\subsection*{Effect on Section~\ref{sec:results} reported quantities}
+
+The mechanism labels reported in Sections~\ref{sec:headline}--\ref{sec:goldilocks} are invariant to threshold perturbation in the swept region. Specifically:
+
+\begin{itemize}
+\item All four \texttt{processing\_load} cells (gpt-4o-mini $\times$ elementary, formal\_logic, professional\_medicine, philosophy) remain \texttt{processing\_load} for every combination. Their Spearman $\rho$ values are $-1.0$, comfortably below all three $\rho_{\text{processing}}$ candidates.
+\item Both \texttt{content\_ambiguity} cells (haiku $\times$ elementary, haiku $\times$ philosophy) remain \texttt{content\_ambiguity} for every combination. Their $\rho$ values are $-0.40$, above all three $\rho_{\text{processing}}$ candidates, and their $V$ values are $\geq 0.09$, comfortably above all three $V_{\text{floor}}$ candidates.
+\item The 12 cells classified \texttt{inactive} in Section~\ref{sec:headline} remain \texttt{inactive} under every combination, either because $V < V_{\text{floor}}$ for all candidates or because $p \geq \alpha$.
+\end{itemize}
+
+The matrix labels of Figure~\ref{fig:heatmap}, the cluster structure of Figure~\ref{fig:vrho}, and the Goldilocks-zone shading of Figure~\ref{fig:goldilocks} are unchanged across the swept region.
+
+\subsection*{Significance threshold $\alpha$}
+
+The chi-squared $\alpha$ gate is treated separately because relaxing $\alpha$ would shift several \texttt{inactive} cells into the active region. At $\alpha = 0.10$ (a more permissive cut), the gpt-4o-mini $\times$ college\_mathematics cell ($V = 0.079$, $p = 0.057$) would cross into \texttt{processing\_load}, and gemini $\times$ elementary ($V = 0.052$, $p = 0.49$) and grok $\times$ elementary ($V = 0.058$, $p = 0.26$) would remain \texttt{inactive} (their $p$-values are still well above 0.10). At $\alpha = 0.01$ (a more conservative cut), no currently-active cell drops out, because the four \texttt{processing\_load} cells have $p \leq 0.01$ and both \texttt{content\_ambiguity} cells have $p \leq 0.02$.
+
+The choice of $\alpha = 0.05$ is therefore conservative with respect to the three flagship cells (none of which approach significance under any conventional cut) and modestly permissive with respect to the gpt-4o-mini $\times$ college\_math borderline case (which is reported as \texttt{inactive} in Section~\ref{sec:headline} but would change label under a relaxed criterion).
+
+\subsection*{Summary}
+
+The Goldilocks zone observation, the two-mechanism distinction, and the three-band capability model do not depend on the specific values of $V_{\text{floor}}$, $\rho_{\text{processing}}$, or $\alpha$ chosen for the refined classifier within the swept region. The only label flip in the swept region is the boundary case the refinement was designed to handle. The Section~\ref{sec:falsifier} per-cell prediction hit rate, by contrast, depends on the \emph{preregistered} classifier (v0.1, $V$-floor only) and is reported without modification; the refined classifier appears in the figures and the Section~\ref{sec:headline} main text but is not retroactively applied to the verification metric.

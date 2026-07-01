@@ -22,7 +22,6 @@ content_ambiguity despite the lack of bias signal).
 from __future__ import annotations
 
 import random
-from collections import defaultdict
 from typing import Any, Iterable, Literal
 
 import numpy as np
@@ -215,7 +214,10 @@ def diagnose_matrix(matrix: dict[str, dict[str, dict]]) -> dict[str, dict[str, d
         for subject, cell in subjects.items():
             accs_by_pos = cell.get("accuracy_by_correct_position", {})
             k = cell.get("n_choices", 0)
-            accs = [accs_by_pos.get(str(i), accs_by_pos.get(i, float("nan"))) for i in range(k)]
+            accs = [
+                accs_by_pos.get(str(i), accs_by_pos.get(i, float("nan")))
+                for i in range(k)
+            ]
             rho = _spearman_rho(accs)
             mechanism = classify(
                 V=cell.get("effect_size", 0.0),
