@@ -1,0 +1,14 @@
+{
+  "band": "high",
+  "base_accuracy": 0.96,
+  "accuracy_identity": 0.96,
+  "accuracy_reverse": 0.96,
+  "recommendation": "Ceiling-saturated. Position-bias signal will be compressed below the chi-squared test's resolution. Skip the full sweep on this (model, benchmark) pair or move to a harder benchmark.",
+  "n_scout": 25,
+  "n_calls": 50,
+  "band_high": 0.95,
+  "band_low": 0.6,
+  "subject": "elementary_mathematics",
+  "model": "anthropic/claude-fable-5",
+  "timestamp_utc": "2026-07-04T03:58:09.325306+00:00"
+}

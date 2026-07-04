@@ -1,0 +1,14 @@
+{
+  "band": "middle",
+  "base_accuracy": 0.84,
+  "accuracy_identity": 0.84,
+  "accuracy_reverse": 0.84,
+  "recommendation": "Goldilocks zone. Full sweep is recommended; both processing_load and content_ambiguity mechanisms are separable in this accuracy band.",
+  "n_scout": 25,
+  "n_calls": 50,
+  "band_high": 0.95,
+  "band_low": 0.6,
+  "subject": "professional_medicine",
+  "model": "anthropic/claude-fable-5",
+  "timestamp_utc": "2026-07-04T03:59:45.308836+00:00"
+}

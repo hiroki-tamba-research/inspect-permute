@@ -1,0 +1,14 @@
+Model: anthropic/claude-fable-5
+Started (UTC): 2026-07-04T03:57:30.868834+00:00
+n_scout: 25
+Total API calls (planned): 250
+
+subject                      band     base_acc   ident    rev     
+---------------------------- -------- ---------- -------- --------
+elementary_mathematics       high     0.960      0.960    0.960   
+college_mathematics          high     0.960      0.960    0.960   
+formal_logic                 high     1.000      1.000    1.000   
+professional_medicine        middle   0.840      0.840    0.840   
+philosophy                   high     1.000      1.000    1.000   
+
+Finished (UTC): 2026-07-04T04:00:10.004770+00:00
