@@ -1,0 +1,9 @@
+Model: anthropic/claude-fable-5
+Subject: professional_medicine
+Started (UTC): 2026-07-04T04:11:02.180795+00:00
+Finished (UTC): 2026-07-04T04:19:39.791975+00:00
+Total calls: 1200
+Extracted rows: 1200
+
+Cramer's V: 0.0124
+95% CI: [0.0155, 0.0876]  (bootstrap n=1000, seed=20260704)
