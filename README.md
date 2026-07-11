@@ -96,4 +96,4 @@ correct/picked set. Treat multi-correct numbers as experimental.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+CC BY-NC-ND 4.0 — see [LICENSE](LICENSE).
