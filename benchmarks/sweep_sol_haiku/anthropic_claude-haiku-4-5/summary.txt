@@ -1,0 +1,14 @@
+model: anthropic/claude-haiku-4-5
+n_runs: 600  n_questions: 25
+chi2=2.1229 dof=3 p=0.5473 V=0.0595
+overall_bias (alpha=0.05): False
+accuracy by correct position:
+  A: 0.993
+  B: 0.973
+  C: 0.973
+  D: 0.973
+picked-position (incorrect only):
+  A: 4
+  B: 3
+  C: 4
+  D: 2
